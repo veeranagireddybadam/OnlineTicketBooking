@@ -24,6 +24,7 @@ import lombok.Data;
 
 @Data
 @Entity
+@Table(name = "\"user\"")
 public class User {
 
     @Id
@@ -73,6 +74,5 @@ public class User {
     @OneToMany(mappedBy = "user",cascade =CascadeType.ALL)
     @JsonIgnore
     private List<BookingTicket> bookingTicket;
-    
-    
+
 }

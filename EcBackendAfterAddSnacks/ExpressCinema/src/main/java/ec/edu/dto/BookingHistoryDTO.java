@@ -18,6 +18,7 @@ public class BookingHistoryDTO {
 	private double amount;           // 7th
 	private String screenName;       // 8th
 	private String transactionId;	//9 th
-	private String snacks; 
+	private String snacks;
+    private String posterUrl;
 
 }

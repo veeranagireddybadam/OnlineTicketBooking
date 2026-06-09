@@ -4,6 +4,13 @@ import ec.edu.dto.MovieSetupDto;
 import ec.edu.model.MovieSetup;
 import ec.edu.repository.MovieSetupRepository;
 import ec.edu.service.MovieSetupService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
@@ -18,6 +25,7 @@ import java.util.Map;
 import java.util.Optional;
 @CrossOrigin("*")
 @RestController
+@Tag(name = "Movie Setup Management", description = "API endpoints for managing movie show schedules and screen setups")
 public class MovieSetupController {
 
     @Autowired

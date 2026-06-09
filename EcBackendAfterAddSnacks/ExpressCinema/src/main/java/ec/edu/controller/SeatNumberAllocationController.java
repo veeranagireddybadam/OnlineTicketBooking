@@ -24,9 +24,15 @@ import ec.edu.repository.SeatNumberAllocationRepository;
 import ec.edu.repository.SeatSetupRepository;
 import ec.edu.service.SeatNumberAllocationService;
 import ec.edu.service.SeatSetupService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
 @CrossOrigin("*")
+@Tag(name = "Seat Number Allocation", description = "API endpoints for managing seat number allocations and seat generation")
 public class SeatNumberAllocationController {
      
 	@Autowired

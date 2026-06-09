@@ -8,6 +8,7 @@ import ec.edu.model.Role;
 import ec.edu.model.ScreenSeatClass;
 import ec.edu.model.Screens;
 import ec.edu.model.User;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -26,7 +27,9 @@ public class UserDTO {
 	private Date createdAt;
 	private Date updatedAt;
 	private Role role;
+    @Schema(hidden = true)
 	private List<Screens> screens;
+    @Schema(hidden = true)
 	private List<MovieBite> movieByte; 
 
 }

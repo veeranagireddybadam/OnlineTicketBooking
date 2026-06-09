@@ -19,9 +19,15 @@ import ec.edu.dto.SeatSetupDTO;
 import ec.edu.model.ScreenSeatClass;
 import ec.edu.model.SeatSetup;
 import ec.edu.service.SeatSetupService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 @CrossOrigin("*")
 @RestController
+@Tag(name = "Seat Setup Management", description = "API endpoints for managing seat configurations and layouts")
 public class SeatSetupController {
 	
 	@Autowired

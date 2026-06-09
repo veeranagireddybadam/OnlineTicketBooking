@@ -19,9 +19,17 @@ import ec.edu.dto.ScreensDTO;
 import ec.edu.model.MovieBite;
 import ec.edu.model.Screens;
 import ec.edu.service.MovieBiteService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 @CrossOrigin("*")
 @RestController
+@Tag(name = "Movie Bite Management", description = "API endpoints for managing movie concessions and snacks")
 public class MovieBiteController {
 
     @Autowired

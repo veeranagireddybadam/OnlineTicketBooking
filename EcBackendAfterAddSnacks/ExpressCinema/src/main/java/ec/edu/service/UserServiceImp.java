@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import ec.edu.dto.UserDTO;
@@ -11,6 +12,7 @@ import ec.edu.model.Role;
 import ec.edu.model.User;
 import ec.edu.repository.RoleRepository;
 import ec.edu.repository.UserRepository;
+import ec.edu.annotation.AuditLog;
 
 @Service
 public class UserServiceImp  implements UserService{
@@ -21,17 +23,24 @@ public class UserServiceImp  implements UserService{
 	@Autowired
 	private RoleRepository roleRepository;
 
-   
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
-	@Override
+
+
+
+    @Override
+	@AuditLog(action = "CREATE_USER",
+	           description = "User account creation")
 	public User createUser(UserDTO userDTO) {
 		User user=new User();
 		
-		user.setUserId(userDTO.getUserId());
+//		user.setUserId(userDTO.getUserId());
 		user.setUserName(userDTO.getUserName());
 		user.setEmail(userDTO.getEmail());
 		user.setPhone(userDTO.getPhone());
-		user.setPassword(userDTO.getPassword());
+//		user.setPassword(userDTO.getPassword());
+        user.setPassword(passwordEncoder.encode(userDTO.getPassword()));
 //		user.setCreatedAt(userDTO.getCreatedAt());
 //		user.setUpdatedAt(userDTO.getUpdatedAt());
 		Role  role=roleRepository.findById(userDTO.getRole().getRoleId()).orElse(null);
@@ -76,7 +85,7 @@ public class UserServiceImp  implements UserService{
 		userDTO.setEmail(user.getEmail());
 		userDTO.setPhone(user.getPhone());
 		userDTO.setPassword(user.getPassword());
-//		userDTO.setCreatedAt(user.getCreatedAt());
+		userDTO.setCreatedAt(user.getCreatedAt());
 //		userDTO.setUpdatedAt(user.getUpdatedAt());
 		userDTO.setRole(user.getRole());
 		
@@ -86,15 +95,23 @@ public class UserServiceImp  implements UserService{
 
 
 	@Override
+	@AuditLog(action = "UPDATE_USER", module = "USER_MANAGEMENT",
+            description = "User account updation",
+	           excludeParams = {"password"})
 	public User updateuser(UserDTO userDTO, int userId) {
 		// TODO Auto-generated method stub
 		User oldUser=userRepository.findById(userId).orElse(null);
-		oldUser.setUserId(userDTO.getUserId());
+//		oldUser.setUserId(userDTO.getUserId());
 		oldUser.setUserName(userDTO.getUserName());
 		oldUser.setEmail(userDTO.getEmail());
 		oldUser.setPhone(userDTO.getPhone());
-		oldUser.setPassword(userDTO.getPassword());
-//		oldUser.setCreatedAt(userDTO.getCreatedAt());
+		
+		// Only encode and update password if it's provided and not empty
+		if (userDTO.getPassword() != null && !userDTO.getPassword().trim().isEmpty()) {
+			oldUser.setPassword(passwordEncoder.encode(userDTO.getPassword()));
+		}
+		
+////		oldUser.setCreatedAt(userDTO.getCreatedAt());
 //		oldUser.setUpdatedAt(userDTO.getUpdatedAt());
 		oldUser.setRole(userDTO.getRole());
 		

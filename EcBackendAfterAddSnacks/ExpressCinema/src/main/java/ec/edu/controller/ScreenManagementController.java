@@ -14,9 +14,15 @@ import org.springframework.web.bind.annotation.RestController;
 import ec.edu.dto.ScreenManagementDTO;
 import ec.edu.dto.ScreenManagementWithBookingDTO;
 import ec.edu.service.ScreenManagementService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 @CrossOrigin("*")
 @RestController
+@Tag(name = "Screen Management", description = "API endpoints for managing screen configurations and layouts")
 public class ScreenManagementController {
 
     @Autowired

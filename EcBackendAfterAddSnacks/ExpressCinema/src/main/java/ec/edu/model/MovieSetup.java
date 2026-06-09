@@ -8,9 +8,14 @@ import java.util.Date;
 @Entity
 public class MovieSetup {
 
+//    @Id
+//    @GeneratedValue(strategy = GenerationType.IDENTITY)
+//    private int movieSetupId;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "movie_setup_id")
     private int movieSetupId;
+
 
     private String showtime;
 

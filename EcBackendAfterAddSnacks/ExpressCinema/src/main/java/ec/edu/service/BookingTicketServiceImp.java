@@ -237,6 +237,7 @@ public class BookingTicketServiceImp implements BookingTicketService {
             String showTime = (String) row[6];
             String seats = (String) row[7];
             Double amount = row[8] != null ? ((Number) row[8]).doubleValue() : null;
+            String posterUrl=(String) row[9];
 
             // Fetch snack names + quantities for this booking
             List<BookingMovieBites> bites = bookingMovieBitesRepository.findByBookingTicketBookingTicketId(bookingTicketId);
@@ -254,7 +255,8 @@ public class BookingTicketServiceImp implements BookingTicketService {
                     amount,
                     screenName,
                     transactionId,
-                    biteNames
+                    biteNames,
+                    posterUrl
             ));
         }
 

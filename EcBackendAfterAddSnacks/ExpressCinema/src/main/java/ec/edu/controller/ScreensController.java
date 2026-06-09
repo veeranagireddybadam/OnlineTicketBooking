@@ -20,9 +20,17 @@ import ec.edu.dto.ScreensDTO;
 import ec.edu.model.Screens;
 import ec.edu.service.ScreenSeatClassService;
 import ec.edu.service.ScreensService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 @CrossOrigin("*")
 @RestController
+@Tag(name = "Screen Management", description = "API endpoints for managing theater screens and seating")
 public class ScreensController {
 	@Autowired
 	 private ScreensService screenservice;

@@ -18,9 +18,17 @@ import ec.edu.dto.ScreenSeatClassDTO;
 import ec.edu.dto.ScreensDTO;
 import ec.edu.model.ScreenSeatClass;
 import ec.edu.service.ScreenSeatClassService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 @CrossOrigin("*")
 @RestController
+@Tag(name = "Screen Seat Class Management", description = "API endpoints for managing screen seat classes and pricing")
 public class ScreenSeatClassController {
   
 	@Autowired
